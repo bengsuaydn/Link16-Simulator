@@ -1,0 +1,52 @@
+{
+    "name": "Default Scenario",
+    "units": [
+        {
+            "name": "AWACS-1",
+            "platform_type": "Aircraft",
+            "terminal_type": "K2",
+            "net": 1,
+            "listening_npgs": [],
+            "slot_assignments": [{"net": 1, "npg": 1, "start_slot": 20, "duration_slots": 1}]
+        },
+        {
+            "name": "FIGHTER-1",
+            "platform_type": "Aircraft",
+            "terminal_type": "K2",
+            "net": 1,
+            "listening_npgs": [],
+            "slot_assignments": [{"net": 1, "npg": 5, "start_slot": 20, "duration_slots": 1}]
+        },
+        {
+            "name": "UAV-1",
+            "platform_type": "UAV",
+            "terminal_type": "Non-K2",
+            "net": 1,
+            "listening_npgs": [],
+            "slot_assignments": [{"net": 1, "npg": 7, "start_slot": 30, "duration_slots": 1}]
+        }
+    ],
+    "messages": [
+        {
+            "label": "J0.0",
+            "sender": "AWACS-1",
+            "npg": 1,
+            "net": 1,
+            "slot": 20
+        },
+        {
+            "label": "J2.2",
+            "sender": "FIGHTER-1",
+            "npg": 5,
+            "net": 1,
+            "slot": 20
+        },
+        {
+            "label": "J3.2",
+            "sender": "UAV-1",
+            "npg": 7,
+            "net": 1,
+            "slot": 30
+        }
+    ]
+}
