@@ -1,0 +1,25 @@
+  {
+  "terminals": [
+    {
+      "name": "Unit-1",
+      "npg_number": 1,
+      "net_number": 1,
+      "primary_mode": "JTIDS_UNIT_PARTICIPANT",
+      "secondary_mode": "NONE"
+    },
+    {
+      "name": "Unit-2",
+      "npg_number": 1,
+      "net_number": 1
+    },
+    {
+      "name": "Unit-3",
+      "npg_number": 1,
+      "net_number": 2
+    }
+  ],
+  "messages": [
+    {"sender_terminal": "Unit-1", "j_word_count": 1},
+    {"sender_terminal": "Unit-2", "j_word_count": 2}
+  ]
+}
