@@ -1,0 +1,12 @@
+{
+  "name": "Temel Senaryo",
+  "is_preset": true,
+  "terminals": [
+    {"name": "Uçak-1", "type": "aircraft", "position": [50, 50], "route": [[300, 200]]},
+    {"name": "Gemi-1", "type": "ship", "position": [100, 150]},
+    {"name": "Yer-1", "type": "ground_station", "position": [200, 50]}
+  ],
+  "targets": [
+    {"name": "H-1", "identity": "hostile", "type": "air", "position": [250, 180], "route": [[50, 100]]}
+  ]
+}
