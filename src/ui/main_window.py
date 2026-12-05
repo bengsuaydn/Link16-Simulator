@@ -1,12 +1,32 @@
-from PySide6.QtWidgets import QMainWindow
+from PySide6.QtCore import QTimer
+from PySide6.QtWidgets import QMainWindow, QVBoxLayout, QWidget
 
 from src.scenario.simulation import Simulation
+from src.ui.controls import Controls
 from src.ui.map_view import MapView
+
+TICK_MS = 100
 
 
 class MainWindow(QMainWindow):
     def __init__(self, simulation: Simulation) -> None:
         super().__init__()
         self.setWindowTitle("Link 16 Simulator")
+        self.simulation = simulation
+        self.controls = Controls(simulation)
         self.map_view = MapView(simulation)
-        self.setCentralWidget(self.map_view)
+
+        central = QWidget()
+        layout = QVBoxLayout(central)
+        layout.addWidget(self.controls)
+        layout.addWidget(self.map_view, stretch=1)
+        self.setCentralWidget(central)
+
+        self.timer = QTimer(self)
+        self.timer.timeout.connect(self._tick)
+        self.timer.start(TICK_MS)
+
+    def _tick(self) -> None:
+        self.simulation.step(TICK_MS / 1000)
+        self.controls.show_time()
+        self.map_view.update()
