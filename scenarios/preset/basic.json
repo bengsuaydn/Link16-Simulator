@@ -7,6 +7,6 @@
     {"name": "Yer-1", "type": "ground_station", "position": [200, 50]}
   ],
   "targets": [
-    {"name": "H-1", "identity": "hostile", "type": "air", "position": [250, 180], "route": [[50, 100]]}
+    {"name": "H-1", "identity": "hostile", "type": "air", "position": [220, 150], "route": [[50, 100]]}
   ]
 }
