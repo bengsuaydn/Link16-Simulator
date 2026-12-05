@@ -1,5 +1,6 @@
 from dataclasses import dataclass, field
 from enum import Enum
+from src.scenario.movement import move_along_route
 
 
 class TargetIdentity(Enum):
@@ -35,4 +36,4 @@ class Target:
         self.speed = TARGET_SPEEDS[self.type]
 
     def move(self, seconds: float) -> None:
-        pass  # sonra yazılacak
+        self.position = move_along_route(self.position, self.route, self.speed, seconds)

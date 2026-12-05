@@ -1,5 +1,6 @@
 from dataclasses import dataclass, field
 from enum import Enum
+from src.scenario.movement import move_along_route
 
 
 class TerminalType(Enum):
@@ -30,7 +31,7 @@ class Terminal:
         self.speed, self.comm_range, self.detection_range = TERMINAL_VALUES[self.type]
 
     def move(self, seconds: float) -> None:
-        pass  # sonra yazılacak
+        self.position = move_along_route(self.position, self.route, self.speed, seconds)
 
     def detect(self, targets: list) -> list:
         return []  # sonra yazılacak
