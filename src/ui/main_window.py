@@ -1,6 +1,8 @@
 from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import QMainWindow, QVBoxLayout, QWidget
 from src.ui.message_table import MessageTable
+from src.ui.timeline import Timeline
+
 
 
 from src.scenario.simulation import Simulation
@@ -18,6 +20,7 @@ class MainWindow(QMainWindow):
         self.controls = Controls(simulation)
         self.map_view = MapView(simulation)
         self.message_table = MessageTable(simulation.log)
+        self.timeline = Timeline(simulation)
         self.controls.reset_button.clicked.connect(self.message_table.clear_rows)
         self.controls.scenario_box.currentIndexChanged.connect(self.message_table.clear_rows)
 
@@ -26,6 +29,7 @@ class MainWindow(QMainWindow):
         layout.addWidget(self.controls)
         layout.addWidget(self.map_view, stretch=1)
         layout.addWidget(self.message_table)
+        layout.addWidget(self.timeline)
         self.setCentralWidget(central)
 
         self.timer = QTimer(self)
@@ -37,3 +41,4 @@ class MainWindow(QMainWindow):
         self.controls.show_time()
         self.map_view.update()
         self.message_table.refresh()
+        self.timeline.update()
