@@ -1,0 +1,147 @@
+@startuml
+title Link 16 Simulator - Class Diagram
+
+package scenario {
+  enum TerminalType {
+    AIRCRAFT
+    SHIP
+    GROUND_STATION
+  }
+  enum TargetIdentity {
+    FRIEND
+    HOSTILE
+    UNKNOWN
+  }
+  enum TargetType {
+    AIR
+    SURFACE
+    LAND
+  }
+  class Scenario {
+    name
+    is_preset
+    load()
+    save()
+  }
+  class Simulation {
+    time
+    speed
+    start()
+    pause()
+    reset()
+    step()
+  }
+  class Terminal {
+    name
+    type
+    position
+    route
+    speed
+    comm_range
+    detection_range
+    move()
+    detect()
+  }
+  class Target {
+    name
+    identity
+    type
+    position
+    route
+    speed
+    move()
+  }
+  class Track {
+    target_name
+    identity
+    type
+    position
+    last_update
+    is_expired()
+  }
+}
+
+package network {
+  enum MessageType {
+    J2_2
+    J2_3
+    J2_5
+    J3_2
+    J3_3
+    J3_5
+  }
+  enum PresetText {
+    ROGER
+    NEED_HELP
+    TARGET_SIGHTED
+    RETURNING_TO_BASE
+  }
+  class NPG {
+    number
+    name
+    can_send()
+    can_receive()
+  }
+  class TdmaScheduler {
+    slot_duration
+    assign_slots()
+    current_sender()
+  }
+  class Message {
+    type
+    time
+    content
+  }
+}
+
+package analysis {
+  class MessageLog {
+    add()
+    clear()
+  }
+  class Statistics {
+    calculate()
+  }
+}
+
+package ui {
+  class MainWindow
+  class MapView
+  class Controls
+  class MessageTable
+  class TrackTable
+  class StatisticsView
+  class ScenarioEditor
+}
+
+Simulation --> Scenario : runs
+Scenario *-- Terminal
+Scenario *-- Target
+Terminal *-- Track
+Terminal --> TerminalType
+Terminal --> NPG : member of
+Target --> TargetIdentity
+Target --> TargetType
+Simulation --> TdmaScheduler : uses
+Simulation --> MessageLog : records to
+Message --> MessageType
+Message --> PresetText
+Message --> NPG : sent in
+Message --> Terminal : sender, receivers
+MessageLog o-- Message
+Statistics --> MessageLog : reads
+
+MainWindow *-- MapView
+MainWindow *-- Controls
+MainWindow *-- MessageTable
+MainWindow *-- TrackTable
+MainWindow *-- StatisticsView
+MainWindow --> ScenarioEditor : opens
+MainWindow --> Simulation
+MapView --> Simulation : draws
+Controls --> Simulation : controls
+MessageTable --> MessageLog : shows
+TrackTable --> Track : shows
+StatisticsView --> Statistics : shows
+ScenarioEditor --> Scenario : creates
+@enduml
