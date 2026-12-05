@@ -14,6 +14,14 @@ class TargetType(Enum):
     LAND = "land"
 
 
+# km/sa
+TARGET_SPEEDS = {
+    TargetType.AIR: 700.0,
+    TargetType.SURFACE: 40.0,
+    TargetType.LAND: 30.0,
+}
+
+
 @dataclass
 class Target:
     name: str
@@ -21,7 +29,10 @@ class Target:
     type: TargetType
     position: tuple[float, float]  # (x, y), km
     route: list[tuple[float, float]] = field(default_factory=list)
-    speed: float = 0.0             # değeri sonra belirlenecek
+    speed: float = field(init=False)  # km/sa
+
+    def __post_init__(self) -> None:
+        self.speed = TARGET_SPEEDS[self.type]
 
     def move(self, seconds: float) -> None:
         pass  # sonra yazılacak
