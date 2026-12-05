@@ -1,9 +1,10 @@
 from dataclasses import dataclass
 from enum import Enum
 
-from src.network.npg import NPG
+from src.network.npg import NPG, PPLI, SURVEILLANCE
 from src.scenario.target import TargetType
 from src.scenario.terminal import Terminal, TerminalType
+from src.scenario.track import Track
 
 
 class MessageType(Enum):
@@ -43,3 +44,15 @@ class Message:
     receivers: list[Terminal]
     npg: NPG
     content: PresetText | None = None
+    position: tuple[float, float] | None = None  # PPLI: gönderenin konumu
+    track: Track | None = None                   # iz mesajı: görülen hedef
+
+
+def make_ppli(sender: Terminal, now: float) -> Message:
+    return Message(PPLI_TYPES[sender.type], now, sender, [], PPLI,
+                   position=sender.position)
+
+
+def make_track_message(sender: Terminal, track: Track, now: float) -> Message:
+    return Message(TRACK_TYPES[track.type], now, sender, [], SURVEILLANCE,
+                   track=track)
