@@ -1,0 +1,13 @@
+{
+  "name": "İki Hedefli Senaryo",
+  "is_preset": true,
+  "terminals": [
+    {"name": "Uçak-1", "type": "aircraft", "position": [50, 300], "route": [[350, 300]]},
+    {"name": "Uçak-2", "type": "aircraft", "position": [350, 80], "route": [[50, 80]]},
+    {"name": "Gemi-1", "type": "ship", "position": [200, 200]}
+  ],
+  "targets": [
+    {"name": "H-1", "identity": "hostile", "type": "air", "position": [300, 350], "route": [[100, 250]]},
+    {"name": "B-1", "identity": "unknown", "type": "surface", "position": [240, 170]}
+  ]
+}

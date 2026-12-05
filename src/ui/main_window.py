@@ -19,6 +19,7 @@ class MainWindow(QMainWindow):
         self.map_view = MapView(simulation)
         self.message_table = MessageTable(simulation.log)
         self.controls.reset_button.clicked.connect(self.message_table.clear_rows)
+        self.controls.scenario_box.currentIndexChanged.connect(self.message_table.clear_rows)
 
         central = QWidget()
         layout = QVBoxLayout(central)

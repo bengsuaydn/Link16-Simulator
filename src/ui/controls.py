@@ -1,14 +1,24 @@
+from pathlib import Path
+
 from PySide6.QtWidgets import QComboBox, QHBoxLayout, QLabel, QPushButton, QWidget
 
+from src.scenario.scenario import Scenario
 from src.scenario.simulation import Simulation
 
 SPEEDS = [1, 5, 20, 60]
+PRESET_FOLDER = "scenarios/preset"
 
 
 class Controls(QWidget):
     def __init__(self, simulation: Simulation) -> None:
         super().__init__()
         self.simulation = simulation
+
+        self.scenario_box = QComboBox()
+        for path in sorted(Path(PRESET_FOLDER).glob("*.json")):
+            self.scenario_box.addItem(Scenario.load(str(path)).name, str(path))
+        self.scenario_box.setCurrentIndex(
+            self.scenario_box.findData(simulation.scenario_path))
 
         start_button = QPushButton("Başlat")
         pause_button = QPushButton("Duraklat")
@@ -21,9 +31,11 @@ class Controls(QWidget):
         pause_button.clicked.connect(simulation.pause)
         self.reset_button.clicked.connect(simulation.reset)
         speed_box.currentIndexChanged.connect(self._change_speed)
+        self.scenario_box.currentIndexChanged.connect(self._change_scenario)
 
         layout = QHBoxLayout(self)
-        for widget in (start_button, pause_button, self.reset_button, speed_box):
+        for widget in (self.scenario_box, start_button, pause_button,
+                       self.reset_button, speed_box):
             layout.addWidget(widget)
         layout.addStretch()
         layout.addWidget(self.time_label)
@@ -34,3 +46,7 @@ class Controls(QWidget):
 
     def _change_speed(self, index: int) -> None:
         self.simulation.speed = SPEEDS[index]
+
+    def _change_scenario(self) -> None:
+        self.simulation.scenario_path = self.scenario_box.currentData()
+        self.simulation.reset()
