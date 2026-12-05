@@ -1,0 +1,14 @@
+@startuml
+title Link 16 Simulator - Component Diagram
+
+[User Interface] as UI
+[Scenario Generator] as Scenario
+[Network Design] as Network
+[Message Analysis] as Analysis
+
+UI --> Scenario : 1. sends commands
+Network --> Scenario : 2. provides network rules
+Scenario --> Analysis : 3. sends messages
+Scenario --> UI : 4. sends map data
+Analysis --> UI : 4. sends message log
+@enduml
